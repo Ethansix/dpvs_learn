@@ -1,0 +1,28 @@
+<style>
+#fnplay{background:var(--side);border:1px solid var(--border);border-radius:14px;padding:18px;margin:20px 0}
+#fnplay .fnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#fnplay button,#fnplay select{font:inherit;min-width:0;max-width:100%;background:var(--paper);border:1px solid var(--border);color:var(--brand);padding:6px 10px;border-radius:7px;cursor:pointer}
+#fnplay button:disabled{opacity:.4}
+#fnplay .fnside{flex:1 1 290px;background:var(--paper);border-radius:8px;padding:13px;white-space:pre-line;font:14px/1.8 var(--mono)}
+#fnplay #fnstate{display:block;color:var(--brand);margin:12px 0}
+#fnplay #fnnote{margin:12px 0 0}
+@media print{#fnplay{display:none}}
+</style>
+<div id="fnplay"><div class="fnrow"><button id="fnprev">← 上一组</button><select id="fnstep" aria-label="选择报文对"></select><button id="fnnext">下一组 →</button></div>
+<div aria-live="polite"><strong id="fnstate"></strong><div class="fnrow"><div class="fnside" id="fnrx"></div><div class="fnside" id="fntx"></div></div><p id="fnnote"></p></div></div>
+<script>
+(()=>{
+const rows=@@ROWS@@,id=x=>document.getElementById('fn'+x),sel=id('step');
+rows.forEach(([flag],i)=>sel.add(new Option('帧 '+(2*i+1)+' → '+(2*i+2)+' · '+flag,i)));
+function draw(i){
+sel.selectedIndex=i;
+const [flags,n,state,note,a,b]=rows[i];
+id('prev').disabled=i===0;id('next').disabled=i===rows.length-1;
+id('state').textContent=(a[0].startsWith('192')?'客户端 → RS':'RS → 客户端')+'　·　'+state+'　·　载荷 '+n+' B';
+for(const [j,side] of [a,b].entries()){
+id(j?'tx':'rx').textContent=(j?'TX 发出':'RX 收到')+' · 帧 '+(2*i+j+1)+'\n'+side[0].replace(' → ','\n→ ')+'\nSEQ / ACK　'+side[1]+'\nIP 总长度　'+side[2]+' B';}
+id('note').textContent=note;}
+sel.onchange=()=>draw(sel.selectedIndex);
+id('prev').onclick=()=>draw(sel.selectedIndex-1);id('next').onclick=()=>draw(sel.selectedIndex+1);draw(0);
+})();
+</script>

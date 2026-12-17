@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local third-party packages (see requirements.txt)
+work/lib/
+
+# Generated previews and test screenshots
+work/preview.html
+work/*.png
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
