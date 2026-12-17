@@ -3,6 +3,8 @@
 面向沙箱网关项目的 DPVS 学习工程。成品是单文件 HTML 手册：
 [outputs/DPVS-VXLAN.html](outputs/DPVS-VXLAN.html)
 
+- 仓库地址：`git@github.com:Ethansix/dpvs_learn.git`
+
 - 基线：`iqiyi/dpvs v1.10.2`，提交 `4582d20dc6cc16ab123c3b72e245e3ec9a47965b`
 - 24 章：源码精读、VXLAN 多租户设计提案、沙箱网关实战、FullNAT 全流程
 - 配套实验：`outputs/gateway_lab.py`、`outputs/vtep_lab.py` 与 3 个合成 pcap
@@ -28,11 +30,30 @@
 - 首次克隆后拉取上游源码：
 
 ```powershell
-git clone --recurse-submodules <仓库地址>
+git clone --recurse-submodules git@github.com:Ethansix/dpvs_learn.git
 # 或已有克隆：
 git submodule update --init --recursive
 pip install -r requirements.txt
 ```
+
+## 在另一台电脑继续
+
+```powershell
+git clone --recurse-submodules git@github.com:Ethansix/dpvs_learn.git
+cd dpvs_learn
+pip install -r requirements.txt
+# 每次开工前先同步：
+git pull --recurse-submodules
+
+# 改稿后在本机重建并校验，再推回：
+python work/build.py
+node work/check.cjs
+git add -A
+git commit -m "docs: 更新手册"
+git push
+```
+
+若另一台电脑尚未配置 SSH，需先把自己的 SSH 公钥添加到 GitHub，再用上面的 `git@github.com:...` 地址克隆。
 
 ## 构建与校验
 
